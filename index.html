@@ -1,0 +1,1666 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070918">
+  <title  >منتي  </title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --bg-deep: #070918;
+      --bg-mid: #10132b;
+      --bg-plum: #241636;
+      --gold: #f5d597;
+      --gold-soft: rgba(245, 213, 151, 0.28);
+      --rose: #f0bad4;
+      --ink: #fbf7ff;
+      --ink-soft: #d5cde6;
+      --ink-muted: #9c94b5;
+      --glass: rgba(18, 20, 44, 0.72);
+      --glass-strong: rgba(22, 23, 49, 0.94);
+      --line: rgba(255, 255, 255, 0.11);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --px: 0px;
+      --py: 0px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; min-height: 100svh; }
+
+    body {
+      color: var(--ink);
+      font-family: 'Cairo', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 50% 112%, rgba(92, 46, 108, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 15% 16%, rgba(56, 62, 128, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 86% 22%, rgba(154, 78, 124, 0.18) 0%, transparent 42%),
+        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 58%, #0c0b20 100%);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .starfield,
+    .starfield::before,
+    .starfield::after {
+      position: fixed;
+      inset: -40px;
+      pointer-events: none;
+      content: "";
+      z-index: 0;
+    }
+
+    .starfield::before {
+      background-image:
+        radial-gradient(1.2px 1.2px at 12% 24%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 27% 66%, rgba(255,255,255,.75) 98%, transparent),
+        radial-gradient(1.6px 1.6px at 44% 18%, #fff4d8 98%, transparent),
+        radial-gradient(1px 1px at 63% 79%, rgba(240,186,212,.8) 98%, transparent),
+        radial-gradient(1.4px 1.4px at 78% 31%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 91% 62%, rgba(255,255,255,.7) 98%, transparent);
+      background-size: 420px 380px;
+      opacity: .55;
+      animation: driftSlow 65s linear infinite;
+    }
+
+    .starfield::after {
+      background-image:
+        radial-gradient(1px 1px at 18% 85%, rgba(255,255,255,.55) 98%, transparent),
+        radial-gradient(1.3px 1.3px at 54% 47%, rgba(245,213,151,.65) 98%, transparent),
+        radial-gradient(1px 1px at 85% 14%, rgba(255,255,255,.6) 98%, transparent);
+      background-size: 540px 460px;
+      opacity: .35;
+      animation: driftSlow 95s linear infinite reverse;
+    }
+
+    @keyframes driftSlow {
+      to { transform: translate3d(0, -40px, 0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translate(-50%, -46%) scale(0.96); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes pulseGlyph {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.13); }
+    }
+
+    @keyframes comet {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-26deg); }
+      18% { opacity: .9; }
+      100% { opacity: 0; transform: translate3d(-290px, 145px, 0) rotate(-26deg); }
+    }
+
+    @keyframes nodeReveal {
+      0% { opacity: 0; transform: scale(0.35); }
+      70% { opacity: 1; transform: scale(1.25); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    button, a { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 32px, 980px);
+      min-height: 100svh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 226px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px 4px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: .98rem;
+      color: var(--gold);
+    }
+
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6dc, var(--gold));
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag {
+      font-size: .82rem;
+      color: var(--ink-muted);
+    }
+
+    .audio-toggle {
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: .76rem;
+      color: var(--gold);
+      background: rgba(245, 213, 151, 0.08);
+      transition: background .2s ease, border-color .2s ease, opacity .2s ease;
+    }
+
+    .audio-toggle:hover {
+      background: rgba(245, 213, 151, 0.16);
+    }
+
+    .audio-toggle.muted {
+      color: var(--ink-muted);
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+    }
+
+    .scene {
+      display: none;
+      width: 100%;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 0 24px;
+    }
+
+    .scene.active {
+      display: flex;
+      animation: fadeUp .65s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    /* Welcome */
+    .hero {
+      max-width: 650px;
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    .crescent-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 28px;
+      display: grid;
+      place-items: center;
+    }
+
+    .crescent-halo {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 213, 151, 0.22) 0%, rgba(240, 186, 212, 0.08) 48%, transparent 72%);
+      filter: blur(6px);
+    }
+
+    .crescent {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #fff8e2 0%, #ebd097 44%, #b582b4 100%);
+      box-shadow: 0 0 40px rgba(245, 213, 151, 0.25);
+    }
+
+    .crescent::after {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      top: -12px;
+      right: -14px;
+      border-radius: 50%;
+      background: var(--bg-mid);
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(245, 213, 151, 0.07);
+      color: var(--gold);
+      font-size: .82rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-family: 'Amiri', serif;
+      font-weight: 400;
+      font-size: clamp(2.5rem, 6.8vw, 4.5rem);
+      line-height: 1.22;
+      color: #fffaf0;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .lead {
+      margin: 0 auto 30px;
+      max-width: 500px;
+      font-size: clamp(1rem, 2.3vw, 1.16rem);
+      line-height: 2;
+      color: var(--ink-soft);
+    }
+
+    .btn-gold {
+      border: 1px solid rgba(245, 213, 151, 0.65);
+      border-radius: 999px;
+      padding: 13px 34px;
+      font-weight: 700;
+      font-size: .98rem;
+      color: #1f1429;
+      background: linear-gradient(125deg, #f6dcab 0%, #ecc0d6 100%);
+      box-shadow: 0 12px 34px rgba(240, 186, 212, 0.18);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(245, 213, 151, 0.28);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-weight: 600;
+      font-size: .94rem;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.04);
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(245, 213, 151, 0.35);
+    }
+
+    /* Journey */
+    .stage {
+      width: 100%;
+      max-width: 840px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .stage-header h2 {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-weight: 400;
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      color: #fff7e6;
+    }
+
+    .stage-header p {
+      margin: 2px 0 0;
+      color: var(--ink-muted);
+      font-size: .9rem;
+    }
+
+    .meter {
+      min-width: 190px;
+      text-align: left;
+    }
+
+    .meter-label {
+      font-size: .84rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .meter-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      transition: width .45s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .sky-panel {
+      position: relative;
+      height: clamp(360px, 52svh, 470px);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(126, 63, 126, 0.2) 0%, transparent 64%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(10, 12, 28, 0.72) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px rgba(3, 4, 14, 0.55);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .sky-lines {
+      position: absolute;
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      pointer-events: none;
+      transform: translate3d(calc(var(--px) * 0.45), calc(var(--py) * 0.45), 0);
+      will-change: transform;
+    }
+
+    .sky-lines line {
+      stroke: rgba(245, 213, 151, 0.42);
+      stroke-width: 1.15;
+      stroke-dasharray: 4 4;
+    }
+
+    .sky-stars-layer {
+      position: absolute;
+      inset: 0;
+      transform: translate3d(var(--px), var(--py), 0);
+      will-change: transform;
+    }
+
+    .shooting-star {
+      position: absolute;
+      top: 15%;
+      right: 14%;
+      width: 115px;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(255, 248, 224, 0.95), transparent);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(calc(var(--px) * 0.75), calc(var(--py) * 0.75), 0);
+    }
+
+    .shooting-star.go {
+      animation: comet 1.35s ease-out forwards;
+    }
+
+    .star-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border: 0;
+      background: transparent;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform .25s ease;
+    }
+
+    .star-btn:hover,
+    .star-btn:focus-visible {
+      transform: translate(-50%, -50%) scale(1.16);
+      outline: none;
+    }
+
+    .star-glyph {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: var(--gold);
+      background: radial-gradient(circle, rgba(245, 213, 151, 0.16) 0%, transparent 72%);
+      filter: drop-shadow(0 0 10px rgba(245, 213, 151, 0.55));
+      transition: color .25s ease, filter .25s ease, background .25s ease;
+    }
+
+    .star-btn.opened .star-glyph {
+      color: var(--rose);
+      background: radial-gradient(circle, rgba(240, 186, 212, 0.22) 0%, transparent 72%);
+      filter: drop-shadow(0 0 12px rgba(240, 186, 212, 0.85));
+    }
+
+    .star-caption {
+      font-size: .72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      opacity: .82;
+      transition: color .2s ease, opacity .2s ease;
+    }
+
+    .star-btn:hover .star-caption,
+    .star-btn.opened .star-caption {
+      color: #fff3fa;
+      opacity: 1;
+    }
+
+    .scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: rgba(5, 7, 19, 0.52);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+
+    .letter-modal {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(90%, 450px);
+      padding: 28px 26px 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(245, 213, 151, 0.36);
+      background: linear-gradient(160deg, rgba(35, 32, 66, 0.98), rgba(16, 17, 39, 0.98));
+      box-shadow: 0 28px 80px rgba(3, 4, 14, 0.78), 0 0 40px rgba(240, 186, 212, 0.12);
+      text-align: center;
+      animation: modalIn .28s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .letter-tag {
+      font-size: .78rem;
+      color: var(--gold);
+      letter-spacing: .04em;
+    }
+
+    .letter-modal p {
+      margin: 12px 0 20px;
+      font-size: clamp(1.04rem, 2.5vw, 1.2rem);
+      line-height: 2.05;
+      color: #fbf6ff;
+    }
+
+    .close-letter {
+      border: 0;
+      border-bottom: 1px solid rgba(245, 213, 151, 0.45);
+      background: transparent;
+      color: var(--gold);
+      font-size: .86rem;
+      padding: 4px 12px;
+    }
+
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding: 0 4px;
+    }
+
+    .stage-note {
+      font-size: .85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Ending */
+    .finale {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+    }
+
+    .finale-map {
+      height: 196px;
+      margin: 0 auto 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(240, 186, 212, 0.16), transparent 72%),
+        rgba(14, 16, 36, 0.72);
+      overflow: hidden;
+    }
+
+    .finale-map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .finale-map .beam {
+      stroke: url(#goldRoseGrad);
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .finale-map .pt {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .finale-map .pt.on {
+      animation: nodeReveal .48s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+
+    .finale-map .halo { fill: rgba(245, 213, 151, 0.22); }
+    .finale-map .core { fill: var(--gold); }
+    .finale-map .core.rose { fill: var(--rose); }
+    .finale-map .num {
+      fill: #f6eefc;
+      font-size: 4.4px;
+      font-family: 'Cairo', sans-serif;
+      text-anchor: middle;
+    }
+
+    .finale-card {
+      margin: 0 auto 24px;
+      padding: 24px 24px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(245, 213, 151, 0.28);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      text-align: right;
+    }
+
+    .finale-card p {
+      margin: 0 0 16px;
+      font-size: clamp(1.02rem, 2.4vw, 1.16rem);
+      line-height: 2.08;
+      color: #f8f2ff;
+      user-select: all;
+    }
+
+    .finale-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copy-feedback {
+      font-size: .82rem;
+      color: var(--gold);
+    }
+
+    .btn-copy {
+      border: 1px solid rgba(245, 213, 151, 0.48);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: .84rem;
+      color: #fff5de;
+      background: rgba(245, 213, 151, 0.12);
+      transition: background .2s ease;
+    }
+
+    .btn-copy:hover { background: rgba(245, 213, 151, 0.22); }
+    .btn-copy.done {
+      border-color: rgba(240, 186, 212, 0.8);
+      background: rgba(240, 186, 212, 0.22);
+    }
+
+    .finale-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Docked Music + Quote */
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: min(100% - 28px, 680px);
+      display: grid;
+      gap: 8px;
+    }
+
+    .song-quote {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(245, 213, 151, 0.24);
+      background: var(--glass-strong);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(2, 3, 12, 0.45);
+    }
+
+    .song-quote p {
+      margin: 0;
+      font-size: .88rem;
+      color: #fff6e4;
+      line-height: 1.65;
+    }
+
+    .player-dock {
+      padding: 12px 14px 13px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(245, 213, 151, 0.26);
+      background:
+        radial-gradient(circle at 88% 15%, rgba(245, 213, 151, 0.14), transparent 48%),
+        radial-gradient(circle at 18% 90%, rgba(240, 186, 212, 0.12), transparent 52%),
+        var(--glass-strong);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 48px rgba(2, 3, 12, 0.68);
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .track-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .disc {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background:
+        radial-gradient(circle at center, #0c0d22 0 19%, rgba(245, 213, 151, 0.85) 20% 24%, transparent 25%),
+        conic-gradient(from 30deg, rgba(245,213,151,.75), rgba(240,186,212,.55), rgba(92,46,108,.8), rgba(245,213,151,.75));
+      box-shadow: 0 0 18px rgba(245, 213, 151, 0.22);
+      transition: transform .3s ease;
+    }
+
+    .player-dock.playing .disc {
+      animation: spinDisc 7s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      to { transform: rotate(360deg); }
+    }
+
+    .track-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .track-text strong {
+      font-size: .86rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-text span {
+      font-size: .73rem;
+      color: var(--ink-muted);
+    }
+
+    .player-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: .74rem;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold);
+    }
+
+    .pill-btn:hover {
+      background: rgba(245, 213, 151, 0.14);
+    }
+
+    .player-main {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 213, 151, 0.72);
+      background: linear-gradient(135deg, #f6dcab 0%, #ecc0d6 100%);
+      color: #1c1226;
+      font-size: 1rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(245, 213, 151, 0.24);
+      transition: transform .18s ease;
+    }
+
+    .play-btn:hover { transform: scale(1.06); }
+
+    .wave-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .wave-canvas {
+      width: 100%;
+      height: 24px;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .seek-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) var(--seek, 0%), rgba(255, 255, 255, 0.14) var(--seek, 0%));
+      cursor: pointer;
+      outline: none;
+    }
+
+    .seek-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff5df;
+      box-shadow: 0 0 10px rgba(245, 213, 151, 0.85);
+    }
+
+    .time-readout {
+      font-size: .75rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .player-fallback {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: .75rem;
+      color: var(--rose);
+    }
+
+    .file-pick-label {
+      border: 1px dashed rgba(245, 213, 151, 0.5);
+      border-radius: 999px;
+      padding: 3px 10px;
+      color: var(--gold);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .app { width: calc(100% - 20px); padding-bottom: 240px; }
+      .stage-footer { flex-direction: column; align-items: stretch; text-align: center; }
+      .sky-panel { height: 390px; }
+      .star-caption { font-size: .66rem; }
+      .dock { width: calc(100% - 20px); bottom: 10px; }
+      .tag { display: none; }
+      .player-main { grid-template-columns: 38px 1fr; }
+      .time-readout { grid-column: 1 / -1; text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .starfield::before,
+      .starfield::after,
+      .star-glyph,
+      .shooting-star.go,
+      .scene.active,
+      .letter-modal,
+      .player-dock.playing .disc {
+        animation: none !important;
+      }
+      .sky-lines,
+      .sky-stars-layer,
+      .shooting-star {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>منتي</span>
+      </div>
+      <div class="topbar-right">
+        <div class="tag">حاجة صغيرة · بداية سنة</div>
+        <button class="audio-toggle" id="audioToggleBtn" type="button" aria-pressed="true">صوت: مفعّل</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="scene active" id="welcome" aria-label="البداية">
+        <div class="hero">
+          <div class="crescent-wrap" aria-hidden="true">
+            <div class="crescent-halo"></div>
+            <div class="crescent"></div>
+          </div>
+          <div class="kicker">منتي</div>
+          <h1>من أول مرة فرقتيى</h1>
+          <p class="lead">سبع نجوم صغيرة في السما… كل واحدة فيهم بتقول حاجة </p>
+          <button class="btn-gold" id="startBtn" type="button">افتحي السما</button>
+        </div>
+      </section>
+
+      <section class="scene" id="journey" aria-label="سماء النجوم">
+        <div class="stage">
+          <div class="stage-header">
+            <div>
+              <h2>كل نجمة ليها معنى</h2>
+              <p>دوسي على أي نجمة</p>
+            </div>
+            <div class="meter">
+              <div class="meter-label" id="progressText">٠ من ٧ نجوم</div>
+              <div class="meter-track">
+                <div class="meter-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sky-panel" id="skyPanel">
+            <svg class="sky-lines" id="skyLines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="sky-stars-layer" id="skyStarsLayer"></div>
+            <div class="shooting-star" id="shootingStar" aria-hidden="true"></div>
+            <div class="scrim" id="scrim" hidden></div>
+            <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterBody" hidden>
+              <div class="letter-tag" id="letterTag">نجمة ١</div>
+              <p id="letterBody"></p>
+              <button class="close-letter" id="closeLetter" type="button">ارجعي للسما</button>
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <span class="stage-note">خدي وقتك… مفيش استعجال</span>
+            <button class="btn-gold" id="toEndingBtn" type="button" hidden>اقري اللي في الآخر</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="ending" aria-label="الختام">
+        <div class="finale">
+          <div class="kicker">وفي آخر السما</div>
+          <h1>أنا مبسوط إنك في حياتي</h1>
+
+          <div class="finale-map" aria-label="الكوكبة الكاملة">
+            <svg id="finaleSvg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="goldRoseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5d597" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#f0bad4" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="finale-card">
+            <p id="finaleText">منتي… عملتلك الجو ده بدل المسدجات : الأغنية دي بتفكرني بيكي، ولما ببقى معاكي بنسى أنا مين فعلا . كل سنة وإنتي طيبة وبخير  ويا رب السنة الجديدة تكون جميلة عليكي وتحققي كل اللي نفسك فيه</p>
+            <div class="finale-bar">
+              <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+              <button class="btn-copy" id="copyBtn" type="button">انسخي الرسالة</button>
+            </div>
+          </div>
+
+          <div class="finale-actions">
+            <button class="btn-gold" id="replaySongBtn" type="button">شغّلي الأغنية تاني</button>
+            <button class="btn-ghost" id="restartBtn" type="button">ابدئي من الأول</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="dock" aria-label="الأغنية والرسالة">
+    <div class="song-quote" id="songQuote">
+      <p>فعلاً أنا بنسى أنا مين وإنتي معايا </p>
+      <button class="pill-btn" id="toggleQuoteBtn" type="button" aria-expanded="true">إخفاء</button>
+    </div>
+
+    <section class="player-dock" id="playerDock">عشان
+      <div class="player-top">
+        <div class="track-info">
+          <div class="disc" aria-hidden="true"></div>
+          <div class="track-text">
+            <strong>1212</strong>
+            <span id="trackStatus">ملف محلي · جاهز للتشغيل</span>
+          </div>
+        </div>
+        <div class="player-actions">
+          <button class="pill-btn" id="showQuoteBtn" type="button" hidden>الرسالة</button>
+          <button class="pill-btn" id="loopBtn" type="button" aria-pressed="true">تكرار: مفعل</button>
+        </div>
+      </div>
+
+      <div class="player-main">
+        <button class="play-btn" id="playBtn" type="button" aria-label="تشغيل الأغنية">▶</button>
+        <div class="wave-wrap">
+          <canvas class="wave-canvas" id="waveCanvas" width="520" height="24" aria-hidden="true"></canvas>
+          <input class="seek-range" id="seekRange" type="range" min="0" max="100" step="0.1" value="0" aria-label="التحكم في وقت الأغنية">
+        </div>
+        <div class="time-readout" id="timeReadout">0:00 / 0:00</div>
+      </div>
+
+      <div class="player-fallback" id="playerFallback" hidden>
+        <span>تعذّر العثور على ملف 1212 تلقائيًا في المجلد</span>
+        <label class="file-pick-label" for="localAudioInput">اختاري الملف</label>
+        <input id="localAudioInput" type="file" accept="audio/*" hidden>
+      </div>
+
+      <audio id="songAudio" preload="metadata" loop playsinline></audio>
+    </section>
+  </div>
+
+  <script>
+    const TRACK_SOURCES = ['./1212.mp3', './1212.m4a', './1212.ogg', './1212.wav'];
+
+  const STARS = [
+  { label: 'أمان', text: 'وجودك جنبي بالدنيا،   .' },
+  { label: 'صوتك', text: 'صوتك بيخلّي يومي أحلى مهما كان.' },
+  { label: 'ضحكتك', text: 'ضحكتك لوحدها كفاية تفرّح قلبي.' },
+  { label: 'أثرِك', text: 'من يوم ما عرفتك والدنيا بقت أحنّ عليّا.' },
+  { label: 'ذوقك', text: 'كل حاجة بتحبيها بيبقى ليها مكان عندي.' },
+  { label: 'شوق', text: 'بشتاقلك وإنتي لسه مخلّصة كلام معايا.' },
+  { label: 'دعوة', text: 'ربنا يخلّي ضحكتك دايمًا يا أجمل حاجة في أيامي.' }
+];
+
+    const COORDS = [
+      [14, 24], [35, 39], [58, 20], [82, 32],
+      [22, 70], [50, 77], [77, 68]
+    ];
+
+    const DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧'];
+    const STAR_NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+
+    const $ = (s) => document.querySelector(s);
+    const opened = new Set();
+    let activeStarBtn = null;
+    let meteorTimer = null;
+    let copyTimer = null;
+    let rafId = null;
+    let parallaxRafId = null;
+    let waveRafId = null;
+    let audioEnabled = true;
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+    let sourceConnected = false;
+    let sourceIndex = 0;
+    let isSeeking = false;
+    let objectUrl = null;
+
+    let targetPx = 0;
+    let targetPy = 0;
+    let currentPx = 0;
+    let currentPy = 0;
+
+    const songAudio = $('#songAudio');
+
+    function getAudioCtx() {
+      if (!audioEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function connectSongAnalyser() {
+      if (sourceConnected || window.location.protocol === 'file:') return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      try {
+        if (!audioCtx) audioCtx = new Ctx();
+        const src = audioCtx.createMediaElementSource(songAudio);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        src.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        sourceConnected = true;
+      } catch {
+        analyser = null;
+      }
+    }
+
+    function playTone(freq, { type = 'sine', duration = 0.65, gainPeak = 0.055, delay = 0, slideTo = null }) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const startAt = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startAt);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, startAt + duration);
+      }
+
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.linearRampToValueAtTime(gainPeak, startAt + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startAt);
+      osc.stop(startAt + duration + 0.04);
+    }
+
+    function playStarChime(index, isNew) {
+      const base = STAR_NOTES[index % STAR_NOTES.length];
+      playTone(base, { type: 'sine', duration: 0.72, gainPeak: isNew ? 0.065 : 0.035 });
+      playTone(base * 1.5, { type: 'triangle', duration: 0.45, gainPeak: isNew ? 0.018 : 0.01, delay: 0.05 });
+    }
+
+    function playConstellationComplete() {
+      const chord = [523.25, 659.25, 783.99, 987.77, 1174.66];
+      chord.forEach((freq, i) => {
+        playTone(freq, {
+          type: i % 2 === 0 ? 'sine' : 'triangle',
+          duration: 1.35,
+          gainPeak: 0.045,
+          delay: i * 0.11
+        });
+      });
+    }
+
+    function playSoftTap() {
+      playTone(440, { type: 'sine', duration: 0.18, gainPeak: 0.03, slideTo: 587.33 });
+    }
+
+    function playCloseTone() {
+      playTone(392, { type: 'sine', duration: 0.16, gainPeak: 0.022, slideTo: 329.63 });
+    }
+
+    function syncAudioButton() {
+      const btn = $('#audioToggleBtn');
+      btn.classList.toggle('muted', !audioEnabled);
+      btn.setAttribute('aria-pressed', String(audioEnabled));
+      btn.textContent = audioEnabled ? 'صوت: مفعّل' : 'صوت: مكتوم';
+    }
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateSeekVisual() {
+      const dur = songAudio.duration || 0;
+      const cur = songAudio.currentTime || 0;
+      const ratio = dur ? Math.min(100, (cur / dur) * 100) : 0;
+      const seek = $('#seekRange');
+      if (!isSeeking) seek.value = String(ratio);
+      seek.style.setProperty('--seek', `${ratio}%`);
+      $('#timeReadout').textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    }
+
+    function drawWave() {
+      const canvas = $('#waveCanvas');
+      const ctx = canvas.getContext('2d');
+      const bars = 44;
+      const w = canvas.width;
+      const h = canvas.height;
+      const gap = w / bars;
+      const playing = !songAudio.paused && !songAudio.ended;
+      const t = performance.now() * 0.004;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (playing && analyser && freqData) {
+        analyser.getByteFrequencyData(freqData);
+      }
+
+      for (let i = 0; i < bars; i++) {
+        let amp = 0.18;
+        if (playing) {
+          if (analyser && freqData) {
+            const idx = Math.floor((i / bars) * freqData.length * 0.7);
+            amp = Math.max(0.14, freqData[idx] / 255);
+          } else {
+            amp = 0.32 + 0.34 * Math.abs(Math.sin(t + i * 0.38)) * Math.cos(t * 0.55 - i * 0.15);
+          }
+        }
+        const barH = Math.max(4, amp * (h - 3));
+        const x = i * gap + gap * 0.22;
+        const y = (h - barH) / 2;
+
+        const grad = ctx.createLinearGradient(0, y, 0, y + barH);
+        grad.addColorStop(0, playing ? '#f5d597' : 'rgba(245, 213, 151, 0.45)');
+        grad.addColorStop(1, playing ? '#f0bad4' : 'rgba(240, 186, 212, 0.32)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(x, y, Math.max(2, gap * 0.54), barH, 3);
+        ctx.fill();
+      }
+
+      if (playing) {
+        waveRafId = requestAnimationFrame(drawWave);
+      } else {
+        waveRafId = null;
+      }
+    }
+
+    function setTrackSource(idx = 0) {
+      sourceIndex = idx;
+      if (idx >= TRACK_SOURCES.length) {
+        $('#playerFallback').hidden = false;
+        $('#trackStatus').textContent = 'ملف محلي · اختر 1212 يدويًا';
+        return;
+      }
+      $('#playerFallback').hidden = true;
+      songAudio.src = TRACK_SOURCES[idx];
+      songAudio.load();
+    }
+
+    async function toggleSongPlay() {
+      if (songAudio.paused) {
+        if (!songAudio.src) setTrackSource(0);
+        connectSongAnalyser();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          await audioCtx.resume().catch(() => {});
+        }
+        try {
+          await songAudio.play();
+        } catch {
+          $('#playerFallback').hidden = false;
+        }
+      } else {
+        songAudio.pause();
+      }
+    }
+
+    async function replaySong() {
+      playSoftTap();
+      songAudio.currentTime = 0;
+      connectSongAnalyser();
+      try {
+        await songAudio.play();
+      } catch {
+        $('#playerFallback').hidden = false;
+      }
+    }
+
+    function updateParallaxTarget(clientX, clientY) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const panel = $('#skyPanel');
+      const rect = panel.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((clientY - rect.top) / rect.height) * 2 - 1;
+      const maxShift = 12;
+
+      targetPx = Math.max(-1, Math.min(1, nx)) * -maxShift;
+      targetPy = Math.max(-1, Math.min(1, ny)) * -(maxShift * 0.7);
+      ensureParallaxLoop();
+    }
+
+    function resetParallaxTarget() {
+      targetPx = 0;
+      targetPy = 0;
+      ensureParallaxLoop();
+    }
+
+    function ensureParallaxLoop() {
+      if (parallaxRafId !== null) return;
+      const panel = $('#skyPanel');
+
+      function tick() {
+        currentPx += (targetPx - currentPx) * 0.1;
+        currentPy += (targetPy - currentPy) * 0.1;
+
+        panel.style.setProperty('--px', `${currentPx.toFixed(2)}px`);
+        panel.style.setProperty('--py', `${currentPy.toFixed(2)}px`);
+
+        const settled =
+          Math.abs(targetPx - currentPx) < 0.04 &&
+          Math.abs(targetPy - currentPy) < 0.04;
+
+        if (settled) {
+          currentPx = targetPx;
+          currentPy = targetPy;
+          panel.style.setProperty('--px', `${currentPx.toFixed(2)}px`);
+          panel.style.setProperty('--py', `${currentPy.toFixed(2)}px`);
+          parallaxRafId = null;
+          return;
+        }
+        parallaxRafId = requestAnimationFrame(tick);
+      }
+
+      parallaxRafId = requestAnimationFrame(tick);
+    }
+
+    function setScene(id) {
+      document.querySelectorAll('.scene').forEach((el) => {
+        el.classList.toggle('active', el.id === id);
+      });
+      clearInterval(meteorTimer);
+      cancelAnimationFrame(rafId);
+
+      if (id === 'journey') startMeteors();
+      if (id === 'ending') drawFinaleConstellation();
+    }
+
+    function updateMeter() {
+      const n = Math.min(opened.size, STARS.length);
+      $('#progressText').textContent = `${DIGITS[n]} من ${DIGITS[STARS.length]} نجوم`;
+      $('#progressFill').style.width = `${(n / STARS.length) * 100}%`;
+      if (n === STARS.length) $('#toEndingBtn').hidden = false;
+    }
+
+    function drawSkyLines() {
+      const svg = $('#skyLines');
+      const order = [...opened];
+      const frag = document.createDocumentFragment();
+
+      for (let i = 1; i < order.length; i++) {
+        const [x1, y1] = COORDS[order[i - 1]];
+        const [x2, y2] = COORDS[order[i]];
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', String(x1));
+        line.setAttribute('y1', String(y1));
+        line.setAttribute('x2', String(x2));
+        line.setAttribute('y2', String(y2));
+        frag.appendChild(line);
+      }
+
+      svg.replaceChildren(frag);
+    }
+
+    function openLetter(index, btn) {
+      const isNew = !opened.has(index);
+      const wasComplete = opened.size === STARS.length;
+
+      activeStarBtn = btn;
+      opened.add(index);
+      btn.classList.add('opened');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.querySelector('.star-glyph').textContent = '✧';
+
+      playStarChime(index, isNew);
+      if (!wasComplete && opened.size === STARS.length) {
+        setTimeout(playConstellationComplete, 260);
+      }
+
+      $('#letterTag').textContent = `نجمة ${DIGITS[index + 1]} · ${STARS[index].label}`;
+      $('#letterBody').textContent = STARS[index].text;
+      $('#scrim').hidden = false;
+      $('#letterModal').hidden = false;
+
+      updateMeter();
+      drawSkyLines();
+      $('#closeLetter').focus();
+    }
+
+    function closeLetter() {
+      playCloseTone();
+      $('#letterModal').hidden = true;
+      $('#scrim').hidden = true;
+      if (activeStarBtn && document.body.contains(activeStarBtn)) {
+        activeStarBtn.focus();
+      }
+      activeStarBtn = null;
+    }
+
+    function buildSkyStars() {
+      const layer = $('#skyStarsLayer');
+      if (layer.querySelector('.star-btn')) return;
+
+      COORDS.forEach(([x, y], i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'star-btn';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.setAttribute('aria-label', `نجمة ${STARS[i].label}`);
+        btn.style.left = `${x}%`;
+        btn.style.top = `${y}%`;
+
+        const glyph = document.createElement('span');
+        glyph.className = 'star-glyph';
+        glyph.textContent = '✦';
+        glyph.style.animation = `pulseGlyph ${3.2 + i * 0.35}s ease-in-out ${i * 0.22}s infinite`;
+
+        const caption = document.createElement('span');
+        caption.className = 'star-caption';
+        caption.textContent = STARS[i].label;
+
+        btn.append(glyph, caption);
+        btn.addEventListener('click', () => openLetter(i, btn));
+        layer.appendChild(btn);
+      });
+    }
+
+    function startMeteors() {
+      const meteor = $('#shootingStar');
+      meteorTimer = setInterval(() => {
+        if (!$('#letterModal').hidden) return;
+        meteor.classList.remove('go');
+        void meteor.offsetWidth;
+        meteor.classList.add('go');
+      }, 6800);
+    }
+
+    function drawFinaleConstellation() {
+      const svg = $('#finaleSvg');
+      const defs = svg.querySelector('defs');
+      const segCount = COORDS.length - 1;
+      const ns = 'http://www.w3.org/2000/svg';
+      const frag = document.createDocumentFragment();
+      if (defs) frag.appendChild(defs);
+
+      const beamEls = [];
+      for (let i = 0; i < segCount; i++) {
+        const [x1, y1] = COORDS[i];
+        const [x2, y2] = COORDS[i + 1];
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('class', 'beam');
+        line.setAttribute('x1', String(x1));
+        line.setAttribute('y1', String(y1));
+        line.setAttribute('x2', String(x2));
+        line.setAttribute('y2', String(y2));
+        line.setAttribute('pathLength', '1');
+        line.style.strokeDasharray = '1';
+        line.style.strokeDashoffset = '1';
+        frag.appendChild(line);
+        beamEls.push(line);
+      }
+
+      const ptEls = [];
+      COORDS.forEach(([x, y], i) => {
+        const labelY = y > 68 ? y - 6.5 : y + 9.5;
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('class', 'pt');
+
+        const halo = document.createElementNS(ns, 'circle');
+        halo.setAttribute('class', 'halo');
+        halo.setAttribute('cx', String(x));
+        halo.setAttribute('cy', String(y));
+        halo.setAttribute('r', '5.6');
+
+        const core = document.createElementNS(ns, 'circle');
+        core.setAttribute('class', i % 2 ? 'core rose' : 'core');
+        core.setAttribute('cx', String(x));
+        core.setAttribute('cy', String(y));
+        core.setAttribute('r', '2.2');
+
+        const num = document.createElementNS(ns, 'text');
+        num.setAttribute('class', 'num');
+        num.setAttribute('x', String(x));
+        num.setAttribute('y', String(labelY));
+        num.textContent = DIGITS[i + 1];
+
+        g.append(halo, core, num);
+        frag.appendChild(g);
+        ptEls.push(g);
+      });
+
+      svg.replaceChildren(frag);
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        beamEls.forEach((el) => { el.style.strokeDashoffset = '0'; });
+        ptEls.forEach((el) => { el.classList.add('on'); });
+        return;
+      }
+
+      const segMs = 360;
+      const gapMs = 110;
+      const stepMs = segMs + gapMs;
+      const totalMs = segCount * stepMs + 220;
+      const t0 = performance.now();
+      ptEls[0]?.classList.add('on');
+
+      function step(now) {
+        const t = now - t0;
+        beamEls.forEach((el, i) => {
+          const p = Math.max(0, Math.min(1, (t - i * stepMs) / segMs));
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.style.strokeDashoffset = String(1 - ease);
+          if (p >= 1) ptEls[i + 1]?.classList.add('on');
+        });
+        if (t < totalMs) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          ptEls.forEach((el) => el.classList.add('on'));
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    function setQuoteVisibility(visible) {
+      $('#songQuote').hidden = !visible;
+      $('#toggleQuoteBtn').setAttribute('aria-expanded', String(visible));
+      $('#showQuoteBtn').hidden = visible;
+    }
+
+    async function copyFinale() {
+      const text = $('#finaleText').textContent.trim();
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        ta.remove();
+      }
+
+      clearTimeout(copyTimer);
+      const btn = $('#copyBtn');
+      const fb = $('#copyFeedback');
+      if (ok) {
+        playTone(659.25, { type: 'sine', duration: 0.25, gainPeak: 0.035 });
+        btn.textContent = 'اتنسخت ✓';
+        btn.classList.add('done');
+        fb.textContent = 'جاهزة تبعتيهالها';
+      } else {
+        fb.textContent = 'حدّدي النص وانسخيه';
+      }
+      copyTimer = setTimeout(() => {
+        btn.textContent = 'انسخي الرسالة';
+        btn.classList.remove('done');
+        fb.textContent = '';
+      }, 2200);
+    }
+
+    // أحداث المشغل المحلي
+    $('#playBtn').addEventListener('click', toggleSongPlay);
+
+    $('#loopBtn').addEventListener('click', () => {
+      songAudio.loop = !songAudio.loop;
+      $('#loopBtn').setAttribute('aria-pressed', String(songAudio.loop));
+      $('#loopBtn').textContent = songAudio.loop ? 'تكرار: مفعل' : 'تكرار: متوقف';
+      playSoftTap();
+    });
+
+    const seekRange = $('#seekRange');
+    seekRange.addEventListener('pointerdown', () => { isSeeking = true; });
+    seekRange.addEventListener('input', () => {
+      if (!songAudio.duration) return;
+      const targetTime = (Number(seekRange.value) / 100) * songAudio.duration;
+      songAudio.currentTime = targetTime;
+      updateSeekVisual();
+    });
+    seekRange.addEventListener('pointerup', () => { isSeeking = false; });
+    seekRange.addEventListener('change', () => { isSeeking = false; });
+
+    songAudio.addEventListener('loadedmetadata', () => {
+      $('#playerFallback').hidden = true;
+      $('#trackStatus').textContent = `ملف محلي · ${TRACK_SOURCES[sourceIndex] || 'مختار'}`;
+      updateSeekVisual();
+    });
+
+    songAudio.addEventListener('timeupdate', updateSeekVisual);
+
+    songAudio.addEventListener('play', () => {
+      $('#playerDock').classList.add('playing');
+      $('#playBtn').textContent = '❚❚';
+      $('#playBtn').setAttribute('aria-label', 'إيقاف الأغنية مؤقتًا');
+      $('#trackStatus').textContent = 'يُشغّل الآن · 1212';
+      if (!waveRafId) waveRafId = requestAnimationFrame(drawWave);
+    });
+
+    songAudio.addEventListener('pause', () => {
+      $('#playerDock').classList.remove('playing');
+      $('#playBtn').textContent = '▶';
+      $('#playBtn').setAttribute('aria-label', 'تشغيل الأغنية');
+      $('#trackStatus').textContent = 'متوقف مؤقتًا · 1212';
+      drawWave();
+    });
+
+    songAudio.addEventListener('error', () => {
+      if (objectUrl) return;
+      setTrackSource(sourceIndex + 1);
+    });
+
+    $('#localAudioInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = URL.createObjectURL(file);
+      songAudio.src = objectUrl;
+      $('#playerFallback').hidden = true;
+      $('#trackStatus').textContent = `ملف مختار · ${file.name}`;
+      songAudio.play().catch(() => {});
+    });
+
+    // أحداث السماء والواجهة
+    const skyPanel = $('#skyPanel');
+    skyPanel.addEventListener('pointermove', (e) => {
+      if (!$('#letterModal').hidden) return;
+      updateParallaxTarget(e.clientX, e.clientY);
+    });
+    skyPanel.addEventListener('pointerleave', resetParallaxTarget);
+    skyPanel.addEventListener('pointercancel', resetParallaxTarget);
+
+    $('#audioToggleBtn').addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      syncAudioButton();
+      if (audioEnabled) {
+        getAudioCtx();
+        playSoftTap();
+      }
+    });
+
+    $('#startBtn').addEventListener('click', () => {
+      getAudioCtx();
+      playSoftTap();
+      buildSkyStars();
+      setScene('journey');
+      setQuoteVisibility(true);
+    });
+
+    $('#closeLetter').addEventListener('click', closeLetter);
+    $('#scrim').addEventListener('click', closeLetter);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !$('#letterModal').hidden) closeLetter();
+    });
+
+    $('#toEndingBtn').addEventListener('click', () => {
+      playConstellationComplete();
+      closeLetter();
+      setScene('ending');
+    });
+
+    $('#toggleQuoteBtn').addEventListener('click', () => {
+      playCloseTone();
+      setQuoteVisibility(false);
+    });
+
+    $('#showQuoteBtn').addEventListener('click', () => {
+      playSoftTap();
+      setQuoteVisibility(true);
+    });
+
+    $('#copyBtn').addEventListener('click', copyFinale);
+    $('#replaySongBtn').addEventListener('click', replaySong);
+
+    $('#restartBtn').addEventListener('click', () => {
+      playCloseTone();
+      resetParallaxTarget();
+      opened.clear();
+      document.querySelectorAll('.star-btn').forEach((btn) => {
+        btn.classList.remove('opened');
+        btn.setAttribute('aria-pressed', 'false');
+        btn.querySelector('.star-glyph').textContent = '✦';
+      });
+      drawSkyLines();
+      updateMeter();
+      $('#toEndingBtn').hidden = true;
+      closeLetter();
+      setScene('welcome');
+    });
+
+    syncAudioButton();
+    setTrackSource(0);
+    drawWave();
+  </script>
+</body>
+</html>
